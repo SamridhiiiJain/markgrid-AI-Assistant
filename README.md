@@ -1,3 +1,4 @@
+
 # 🤖 Markgrid AI Chatbot
 
 A RAG-based (Retrieval-Augmented Generation) AI assistant built specifically for [Markgrid.ai](https://markgrid.ai). It answers questions about Markgrid's AI-powered marketing platform using live-scraped content from their public website.
@@ -138,3 +139,4 @@ Open your browser at `http://localhost:8501`.
 - Re-run `python ingest.py` anytime to refresh the knowledge base with the latest Markgrid content
 - Add more URLs to the `URLS` list in `ingest.py` to expand content coverage
 - The embedding model is cached locally by HuggingFace after the first download
+=======
