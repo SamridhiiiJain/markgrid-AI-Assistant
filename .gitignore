@@ -1,0 +1,26 @@
+# Environment
+.env
+
+# Vector store (generated — do not commit)
+vectorstore/
+
+# Scraped data (generated — do not commit)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+env/
+venv/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Screenshots (optional — remove if you want to commit them)
+# screenshots/
+
+# OS
+.DS_Store
+Thumbs.db

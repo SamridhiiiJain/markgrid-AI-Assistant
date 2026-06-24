@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Markgrid AI Chatbot — Setup Guide</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f8f7f4;
+    color: #1a1a1a;
+    line-height: 1.7;
+    padding: 2rem 1rem 5rem;
+  }
+
+  .page { max-width: 760px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: #1a1a2e;
+    color: #fff;
+    border-radius: 14px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(99,153,34,0.25);
+    color: #97c459;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 0.4rem; }
+  .header p { font-size: 15px; color: #a0a0b0; }
+
+  /* Stack badges */
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.25rem;
+  }
+  .stack span {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #d0d0e0;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* Section */
+  .section { margin-bottom: 1.5rem; }
+
+  /* Step card */
+  .step-card {
+    background: #fff;
+    border: 1px solid #e4e2db;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #f0ede6;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    background: #1a1a2e;
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-title { font-weight: 600; font-size: 15px; }
+  .step-subtitle { font-size: 13px; color: #777; margin-top: 2px; }
+  .step-body { padding: 1rem 1.25rem; }
+
+  /* Code block */
+  .code-block {
+    background: #1a1a2e;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0.75rem 0;
+  }
+  .code-label {
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #7070a0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  pre {
+    padding: 1rem 1.25rem;
+    font-family: 'Cascadia Code', 'Fira Code', 'Courier New', monospace;
+    font-size: 13px;
+    color: #c9d1d9;
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+  .cmd { color: #97c459; }
+  .comment { color: #555a70; }
+  .key { color: #79c0ff; }
+  .val { color: #ffa657; }
+
+  /* Info box */
+  .info-box {
+    display: flex;
+    gap: 12px;
+    background: #eaf3de;
+    border: 1px solid #c0dd97;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    margin: 0.75rem 0;
+    font-size: 14px;
+    color: #3b6d11;
+  }
+  .info-box .icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+  .warn-box {
+    display: flex;
+    gap: 12px;
+    background: #faeeda;
+    border: 1px solid #fac775;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    margin: 0.75rem 0;
+    font-size: 14px;
+    color: #633806;
+  }
+
+  /* Checklist */
+  .checklist { list-style: none; margin: 0.5rem 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #f0ede6;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check {
+    width: 18px; height: 18px;
+    background: #eaf3de;
+    border: 1px solid #c0dd97;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    color: #3b6d11;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Error table */
+  .error-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .error-table th {
+    text-align: left;
+    padding: 8px 12px;
+    background: #f4f2ec;
+    font-weight: 600;
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .error-table td { padding: 10px 12px; border-bottom: 1px solid #f0ede6; vertical-align: top; }
+  .error-table tr:last-child td { border-bottom: none; }
+  .error-code {
+    font-family: monospace;
+    font-size: 12px;
+    background: #f4f2ec;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #c0392b;
+    white-space: nowrap;
+  }
+
+  /* Success state */
+  .success-block {
+    background: #eaf3de;
+    border: 1px solid #c0dd97;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .success-block h3 { font-size: 15px; color: #27500a; margin-bottom: 0.5rem; }
+  .success-block pre { background: transparent; color: #3b6d11; padding: 0; font-size: 13px; }
+
+  /* Section heading */
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e4e2db;
+  }
+
+  p { font-size: 14px; color: #444; margin-bottom: 0.5rem; }
+  strong { font-weight: 600; color: #1a1a1a; }
+
+  a { color: #185fa5; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    .header { padding: 1.75rem 1.25rem; }
+    .step-header, .step-body { padding: 0.875rem 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-badge">Setup Guide</div>
+    <h1>🤖 Markgrid AI Chatbot</h1>
+    <p>A RAG-based assistant for Markgrid.ai — from zero to running in 5 steps</p>
+    <div class="stack">
+      <span>Python 3.10+</span>
+      <span>Streamlit</span>
+      <span>LangChain</span>
+      <span>FAISS</span>
+      <span>Groq (free)</span>
+      <span>HuggingFace Embeddings</span>
+    </div>
+  </div>
+
+  <!-- Prerequisites -->
+  <div class="section">
+    <h2>Prerequisites</h2>
+    <div class="step-card">
+      <div class="step-body">
+        <ul class="checklist">
+          <li><span class="check">✓</span><span><strong>Python 3.10 or higher</strong> — check with <code style="font-family:monospace;background:#f4f2ec;padding:2px 6px;border-radius:4px;font-size:12px;">python --version</code></span></li>
+          <li><span class="check">✓</span><span><strong>pip</strong> — Python package manager (comes with Python)</span></li>
+          <li><span class="check">✓</span><span><strong>Internet connection</strong> — needed for scraping Markgrid.ai and downloading the embedding model (~90MB, one-time)</span></li>
+          <li><span class="check">✓</span><span><strong>Free Groq API key</strong> — sign up at <a href="https://console.groq.com" target="_blank">console.groq.com</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steps -->
+  <div class="section">
+    <h2>Setup Steps</h2>
+
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Get your free Groq API key</div>
+          <div class="step-subtitle">Takes about 60 seconds — no credit card required</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Go to <a href="https://console.groq.com" target="_blank">console.groq.com</a> → Sign up or Log in → Click <strong>API Keys</strong> → <strong>Create API Key</strong> → Copy it.</p>
+        <div class="info-box">
+          <span class="icon">💡</span>
+          <span>Groq's free tier is generous enough to run this chatbot for evaluation with no cost.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Unzip and enter the project folder</div>
+          <div class="step-subtitle">Unpack the downloaded ZIP file</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="code-block">
+          <div class="code-label">Terminal</div>
+          <pre><span class="cmd">cd</span> markgrid-chatbot</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Configure your API key</div>
+          <div class="step-subtitle">Create a .env file with your Groq key</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="code-block">
+          <div class="code-label">macOS / Linux</div>
+          <pre><span class="cmd">cp</span> .env.example .env</pre>
+        </div>
+        <div class="code-block">
+          <div class="code-label">Windows</div>
+          <pre><span class="cmd">copy</span> .env.example .env</pre>
+        </div>
+        <p style="margin-top:0.75rem;">Now open <code style="font-family:monospace;background:#f4f2ec;padding:2px 6px;border-radius:4px;font-size:12px;">.env</code> in any text editor and paste your key:</p>
+        <div class="code-block">
+          <div class="code-label">.env</div>
+          <pre><span class="key">GROQ_API_KEY</span>=<span class="val">gsk_your_actual_key_here</span></pre>
+        </div>
+        <div class="warn-box">
+          <span class="icon">⚠️</span>
+          <span><strong>Never commit .env to GitHub.</strong> It is already listed in <code style="font-family:monospace;font-size:12px;">.gitignore</code> so it will be excluded automatically.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Install dependencies</div>
+          <div class="step-subtitle">Installs all required Python packages</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="code-block">
+          <div class="code-label">Terminal</div>
+          <pre><span class="cmd">pip install</span> -r requirements.txt</pre>
+        </div>
+        <div class="info-box">
+          <span class="icon">⏱️</span>
+          <span>This takes 1–3 minutes depending on your internet speed. It installs Streamlit, LangChain, FAISS, HuggingFace, Groq, and other packages.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Build the knowledge base</div>
+          <div class="step-subtitle">Scrapes Markgrid.ai and creates the FAISS vector store</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="code-block">
+          <div class="code-label">Terminal</div>
+          <pre><span class="cmd">python</span> ingest.py</pre>
+        </div>
+        <div class="warn-box">
+          <span class="icon">📦</span>
+          <span><strong>First run only:</strong> downloads the HuggingFace embedding model (~90MB). This is a one-time download — all future runs skip it.</span>
+        </div>
+        <div class="success-block" style="margin-top:0.75rem;">
+          <h3>✅ Expected output</h3>
+          <pre>🔍 Scraping Markgrid.ai...
+  ✔ Scraped: https://markgrid.ai
+  ✔ Scraped: https://markgrid.ai/about
+  ✔ Scraped: https://markgrid.ai/pricing
+  ...
+📦 47 chunks created
+⏳ Loading embedding model...
+✅ Vector store saved → vectorstore/faiss_index</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">6</div>
+        <div>
+          <div class="step-title">Launch the app</div>
+          <div class="step-subtitle">Starts the Streamlit web interface</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="code-block">
+          <div class="code-label">Terminal</div>
+          <pre><span class="cmd">streamlit run</span> app.py</pre>
+        </div>
+        <div class="info-box">
+          <span class="icon">🌐</span>
+          <span>Your browser will open automatically at <strong>http://localhost:8501</strong>. If it doesn't, open that URL manually.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folder structure -->
+  <div class="section">
+    <h2>What your folder looks like after setup</h2>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="code-block">
+          <div class="code-label">Project structure</div>
+          <pre>markgrid-chatbot/
+├── app.py                  <span class="comment"># Streamlit chat interface</span>
+├── ingest.py               <span class="comment"># Scraper + vector DB builder</span>
+├── requirements.txt        <span class="comment"># Python dependencies</span>
+├── .env                    <span class="comment"># ← your API key (not in git)</span>
+├── .env.example            <span class="comment"># API key template</span>
+├── README.md
+├── data/
+│   └── markgrid_context.txt   <span class="comment"># auto-generated</span>
+└── vectorstore/
+    └── faiss_index/           <span class="comment"># auto-generated</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Troubleshooting -->
+  <div class="section">
+    <h2>Troubleshooting</h2>
+    <div class="step-card">
+      <div class="step-body" style="padding:0;">
+        <table class="error-table">
+          <thead>
+            <tr>
+              <th>Error</th>
+              <th>Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="error-code">GROQ_API_KEY not configured</span></td>
+              <td>Make sure your <code style="font-family:monospace;font-size:12px;">.env</code> file exists and has the correct key</td>
+            </tr>
+            <tr>
+              <td><span class="error-code">Vector store not found</span></td>
+              <td>Run <code style="font-family:monospace;font-size:12px;">python ingest.py</code> before launching the app</td>
+            </tr>
+            <tr>
+              <td><span class="error-code">No module named 'langchain_groq'</span></td>
+              <td>Run <code style="font-family:monospace;font-size:12px;">pip install -r requirements.txt</code> again</td>
+            </tr>
+            <tr>
+              <td><span class="error-code">model_not_found (mixtral-8x7b)</span></td>
+              <td>Open <code style="font-family:monospace;font-size:12px;">app.py</code> and change the model to <code style="font-family:monospace;font-size:12px;">llama-3.1-8b-instant</code></td>
+            </tr>
+            <tr>
+              <td><span class="error-code">Browser doesn't open</span></td>
+              <td>Manually go to <code style="font-family:monospace;font-size:12px;">http://localhost:8501</code></td>
+            </tr>
+            <tr>
+              <td><span class="error-code">Scraped 0 chunks</span></td>
+              <td>Check your internet connection. Some URLs may return 403 — that's okay, others will still be scraped</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Refresh knowledge -->
+  <div class="section">
+    <h2>Refreshing the knowledge base</h2>
+    <div class="step-card">
+      <div class="step-body">
+        <p>If Markgrid's website is updated, re-run the ingestion to pull fresh content:</p>
+        <div class="code-block">
+          <div class="code-label">Terminal</div>
+          <pre><span class="comment"># Delete old vector store</span>
+<span class="cmd">rm -rf</span> vectorstore/ data/
+
+<span class="comment"># Rebuild</span>
+<span class="cmd">python</span> ingest.py</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
